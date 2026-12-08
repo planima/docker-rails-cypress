@@ -21,3 +21,8 @@ RUN sudo apt-get update
 RUN sudo apt-get install -y build-essential patch ruby-dev zlib1g-dev liblzma-dev libxml2-dev
 RUN sudo apt-get install -y xvfb libgtk2.0-0t64 libnotify-dev libnss3 libxss1 libasound2t64
 RUN sudo apt-get install -y libgtk-3-0t64 libgbm-dev libxtst6 xauth
+
+# On Ubuntu 24.04 libheif's HEVC and AV1 decoders are separate plugin packages that libheif1
+# only recommends, and cimg/ruby installs ImageMagick without recommends. Without them
+# ImageMagick cannot read HEIC uploads. The Heroku stacks ship both plugins.
+RUN sudo apt-get install -y libheif-plugin-libde265 libheif-plugin-aomdec
